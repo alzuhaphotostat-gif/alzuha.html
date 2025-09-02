@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Al Zuha — Printing & Photocopy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap');
+    :root{
+      --bg1:#050505;
+      --bg2:#0b0b0f;
+      --accent:#ff3d00; /* red/orange */
+      --accent2:#1e88e5; /* blue */
+      --muted: #9aa3b2;
+      --card-bg: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.4;
+    }
+
+    /* Video background */
+    .bg-wrap{position:fixed;inset:0;z-index:-2;overflow:hidden}
+    .bg-video{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      min-width:100%;min-height:100%;width:auto;height:auto;
+      filter:brightness(0.35) contrast(1.05) saturate(1.05);
+      object-fit:cover;
+    }
+    /* subtle animated gradient overlay */
+    .bg-overlay{
+      position:fixed;inset:0;z-index:-1;
+      background:radial-gradient(800px 400px at 10% 20%, rgba(30,136,229,0.06), transparent 8%),
+                 radial-gradient(900px 500px at 90% 80%, rgba(255,61,0,0.06), transparent 10%);
+      pointer-events:none;
+      mix-blend-mode:overlay;
+      animation:float 8s ease-in-out infinite;
+    }
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
+    /* page layout */
+    header{min-height:60vh;display:flex;align-items:center;justify-content:center;padding:48px 20px;text-align:center}
+    .hero{
+      max-width:1100px;width:100%;
+      display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center;
+      align-content:center;
+    }
+    .brand{
+      text-align:left;
+    }
+    .logo-mark{
+      display:inline-block;padding:10px 14px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),#ff7043);
+      box-shadow:0 8px 30px rgba(255,61,0,0.2), inset 0 -6px 12px rgba(0,0,0,0.25);
+      transform:translateZ(0);
+    }
+    .brand h1{font-size:2.2rem;letter-spacing:0.6px;margin:14px 0;font-weight:900;color:#fff;text-transform:uppercase}
+    .tag{color:var(--muted);font-weight:500;margin-bottom:14px}
+    .lead{font-size:1rem;color:#e6eef8;max-width:650px}
+
+    /* contact card */
+    .contact-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:16px;padding:22px;border:1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+      box-shadow:0 12px 40px rgba(2,6,23,0.7);
+      transform:translateZ(0);
+    }
+    .contact-item{display:flex;align-items:center;gap:12px;padding:10px 6px;border-radius:10px}
+    .contact-item strong{display:block;font-weight:700}
+    .btn-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;
+      font-weight:700;text-decoration:none;color:#fff;background:transparent;border:1px solid rgba(255,255,255,0.06);
+      transition:all .22s ease;
+    }
+    .btn.call{background:linear-gradient(90deg,#25d366,#20b358);box-shadow:0 6px 18px rgba(37,211,102,0.12);border:none}
+    .btn.map{background:linear-gradient(90deg,#1e88e5,#42a5f5);border:none}
+    .btn.mail{background:linear-gradient(90deg,#ff3d00,#ff7043);border:none}
+
+    .btn:hover{transform:translateY(-4px);filter:brightness(1.06)}
+
+    /* sections */
+    section{padding:72px 20px}
+    .section-inner{max-width:1100px;margin:0 auto}
+
+    h2{font-size:1.6rem;margin-bottom:18px;color:#fff;font-weight:800;display:inline-block;position:relative}
+    h2::after{content:"";position:absolute;height:3px;width:56px;background:var(--accent);left:0;bottom:-10px;border-radius:3px}
+
+    p.lead-muted{color:var(--muted);max-width:820px;margin:8px 0 0;font-weight:500}
+
+    /* services grid */
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:28px}
+    .service-card{
+      background:var(--card-bg);padding:22px;border-radius:14px;border:1px solid rgba(255,255,255,0.04);
+      transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.9,.25,1),box-shadow .3s;
+      perspective:1000px;box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+    .service-card:hover{transform:translateY(-18px) rotateX(6deg) rotateY(6deg) scale(1.03);box-shadow:0 24px 60px rgba(2,6,23,0.8)}
+    .service-icon{width:62px;height:62px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),#4fc3f7);
+      display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px;color:#00101a; font-weight:800; box-shadow:0 8px 20px rgba(30,136,229,0.12) }
+    .service-title{font-weight:800;font-size:1.05rem;margin-bottom:8px;color:#fff}
+    .service-desc{color:var(--muted);font-size:0.95rem}
+
+    /* pulse highlight for all services header */
+    .all-services-badge{display:inline-block;margin-left:16px;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ffb199);color:#111;font-weight:800;box-shadow:0 6px 20px rgba(255,61,0,0.12);transform:translateZ(0);animation:ping 2.4s infinite}
+    @keyframes ping{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+    /* Footer */
+    footer{padding:36px 20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-top:1px solid rgba(255,255,255,0.03);text-align:center;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px;padding-bottom:20px}
+      .brand{text-align:center}
+      .contact-card{margin-top:6px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-wrap">
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-printer-working-4676/1080p.mp4" type="video/mp4">
+      <!-- fallback color if video blocked -->
+    </video>
+    <div class="bg-overlay" aria-hidden="true"></div>
+  </div>
+
+  <header>
+    <div class="hero">
+      <div class="brand">
+        <div class="logo-mark"><strong style="font-weight:900;color:#fff">AZ</strong></div>
+        <h1>Al Zuha Printing & Photocopy</h1>
+        <div class="tag">Premium Printing • Fast Turnaround • Affordable Prices</div>
+        <p class="lead">Owner: <strong>Abbadullah Shaikh</strong> • Phone: <strong>03022480566</strong> • Email: <strong>alzuhaphotostat@gmail.com</strong></p>
+        <p class="lead-muted">We specialize in printing, photocopy, lamination, binding and all document services. Explore our services below — all highlighted for quick selection.</p>
+      </div>
+
+      <aside class="contact-card" aria-label="Contact and actions">
+        <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+          <div style="display:flex;flex-direction:column">
+            <div style="font-weight:800;font-size:1.05rem">Contact</div>
+            <div style="color:var(--muted);margin-top:6px">Open: 9:00 AM – 9:00 PM</div>
+          </div>
+          <div style="text-align:right;color:var(--muted)">Shop #07, Burns Road, Karachi</div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="contact-item"><div style="width:44px;height:44;border-radius:10px;background:linear-gradient(90deg,#ff3d00,#ff7043);display:flex;align-items:center;justify-content:center;font-weight:800;margin-right:10px">📞</div><div><strong>Call / WhatsApp</strong><div style="color:var(--muted);font-size:0.95rem">+92 302 2480566</div></div></div>
+
+          <div class="contact-item"><div style="width:44px;height:44;border-radius:10px;background:linear-gradient(90deg,#1e88e5,#42a5f5);display:flex;align-items:center;justify-content:center;font-weight:800;margin-right:10px">📍</div><div><strong>Find Us</strong><div style="color:var(--muted);font-size:0.95rem">Burns Road, Karachi</div></div></div>
+
+          <div class="contact-item"><div style="width:44px;height:44;border-radius:10px;background:linear-gradient(90deg,#ffd54f,#ffca28);display:flex;align-items:center;justify-content:center;font-weight:800;margin-right:10px">✉️</div><div><strong>Email</strong><div style="color:var(--muted);font-size:0.95rem">alzuhaphotostat@gmail.com</div></div></div>
+
+          <div class="btn-row">
+            <a class="btn call" href="tel:+923022480566">📲 Call</a>
+            <a class="btn map" href="https://maps.google.com/?q=Burns+Road+Karachi" target="_blank">📍 Map</a>
+            <a class="btn mail" href="mailto:alzuhaphotostat@gmail.com">✉️ Email</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="services-title">
+      <div class="section-inner">
+        <h2 id="services-title">Our Services <span class="all-services-badge">All Services</span></h2>
+        <p class="lead-muted">We offer a complete suite of printing and document services — everything you need under one roof. Click any card for more info.</p>
+
+        <div class="services-grid" style="margin-top:18px">
+          <div class="service-card" title="Photocopy & Printing">
+            <div class="service-icon">📄</div>
+            <div class="service-title">Photocopy & Printing</div>
+            <div class="service-desc">Black/colour photocopies, fast turnaround and bulk discounts.</div>
+          </div>
+
+          <div class="service-card" title="Color Printing">
+            <div class="service-icon">🎨</div>
+            <div class="service-title">Color Printing</div>
+            <div class="service-desc">High-quality color prints for flyers, posters and brochures.</div>
+          </div>
+
+          <div class="service-card" title="Scanning">
+            <div class="service-icon">📷</div>
+            <div class="service-title">Scanning & Digitization</div>
+            <div class="service-desc">Fast document scanning, PDF conversion and archiving.</div>
+          </div>
+
+          <div class="service-card" title="Lamination">
+            <div class="service-icon">🔒</div>
+            <div class="service-title">Lamination</div>
+            <div class="service-desc">A4/A3 lamination, matte & glossy finishes.</div>
+          </div>
+
+          <div class="service-card" title="Binding">
+            <div class="service-icon">🔗</div>
+            <div class="service-title">Binding & Finishing</div>
+            <div class="service-desc">Spiral binding, perfect binding and document finishing.</div>
+          </div>
+
+          <div class="service-card" title="Visiting Cards">
+            <div class="service-icon">💳</div>
+            <div class="service-title">Visiting Cards & PVC</div>
+            <div class="service-desc">Premium visiting cards, PVC cards and ID prints.</div>
+          </div>
+
+          <div class="service-card" title="Flex Printing">
+            <div class="service-icon">📐</div>
+            <div class="service-title">Flex & Banner Printing</div>
+            <div class="service-desc">Large format flex, banners and shop signage.</div>
+          </div>
+
+          <div class="service-card" title="Stationery">
+            <div class="service-icon">🖇️</div>
+            <div class="service-title">Office Stationery Printing</div>
+            <div class="service-desc">Letterheads, invoices, forms and custom stationery.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about">
+      <div class="section-inner">
+        <h2 id="about">About Al Zuha</h2>
+        <p class="lead-muted">Al Zuha is a neighborhood printing & photocopy shop serving Burns Road and surrounding areas with reliability and speed. Owner <strong>Abbadullah Shaikh</strong> brings years of experience in print services and customer care.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="contact">
+      <div class="section-inner">
+        <h2 id="contact">Get In Touch</h2>
+        <p class="lead-muted">Visit the shop or contact us — we handle urgent and large jobs. Use the call or map buttons above for quick access.</p>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <a class="btn call" href="tel:+923022480566">📲 Call Now</a>
+          <a class="btn map" href="https://maps.google.com/?q=Burns+Road+Karachi" target="_blank">📍 Open Map</a>
+          <a class="btn mail" href="mailto:alzuhaphotostat@gmail.com">✉️ Email Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="max-width:1100px;margin:0 auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="font-weight:700">AL-ZUHA Printing & Photocopy</div>
+        <div style="color:var(--muted)">© 2025 • Burns Road, Karachi • Designed by ChatGPT</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
